@@ -23,6 +23,7 @@ packages = ["loggerpy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 source = ["loggerpy"]

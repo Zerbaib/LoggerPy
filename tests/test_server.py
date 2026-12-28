@@ -134,9 +134,10 @@ def test_client_arriving_during_the_close_is_refused() -> None:
 def test_failed_accept_does_not_stop_the_server(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    # No background thread: accept is only called by the test
+    monkeypatch.setattr(server.threading, "Thread", MagicMock())
     live = start()
-    live.close()
-    live._closed = False
+    live._server.close()
     accepted = []
 
     def register(client: object) -> None:
